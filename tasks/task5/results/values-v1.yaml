@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  name: booking-service
+  tag: v1
+  pullPolicy: Never
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+version: v1
+
+featureX:
+  enabled: false
+
+env:
+  - name: SERVICE_VERSION
+    value: "v1"
+  - name: ENABLE_FEATURE_X
+    value: "false"
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

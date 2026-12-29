@@ -1,0 +1,33 @@
+build  starting shell (build)
+build  $ docker build -t "${IMAGE_NAME}:${IMAGE_TAG}" ./booking-service
+build  finished in 902 ms
+test   starting shell (test)
+test   $ CONTAINER_ID=$(docker run -d --rm -p 18080:8080 -e ENABLE_FEATURE_X=true "${IMAGE_NAME}:${IMAGE_TAG}")
+test   $ trap "docker stop ${CONTAINER_ID} >/dev/null 2>&1 || true" EXIT
+test   $ sleep 2
+test   $ test "$(curl -sf http://localhost:18080/ping)" = "pong"
+test   $ test "$(curl -sf http://localhost:18080/feature)" = "Feature X is enabled!"
+test   finished in 2.27 s
+deploy starting shell (deploy)
+deploy $ minikube image load "${IMAGE_NAME}:${IMAGE_TAG}"
+deploy $ helm upgrade --install "${HELM_RELEASE}" ./helm/booking-service -f "${HELM_VALUES}"
+deploy > Release "booking-service" does not exist. Installing it now.
+deploy > NAME: booking-service
+deploy > LAST DEPLOYED: Mon Dec 28 19:35:26 2026
+deploy > NAMESPACE: default
+deploy > STATUS: deployed
+deploy > REVISION: 1
+deploy > DESCRIPTION: Install complete
+deploy > TEST SUITE: None
+deploy finished in 4.2 s
+tag    starting shell (tag)
+tag    $ TAG_NAME="release-$(date +%Y%m%d-%H%M%S)"
+tag    $ git tag "${TAG_NAME}"
+tag    $ echo "Created tag ${TAG_NAME}"
+tag    > Created tag release-20261228-193526
+tag    finished in 22 ms
+
+ PASS  build 
+ PASS  test  
+ PASS  deploy
+ PASS  tag   

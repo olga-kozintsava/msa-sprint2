@@ -1,0 +1,7 @@
+▶️ Проверка установки Istio...
+NAME                                    READY   STATUS    RESTARTS   AGE
+istio-egressgateway-898cb67ff-9pqbk     1/1     Running   0          29m
+istio-ingressgateway-7b75bbc7d9-j8tss   1/1     Running   0          29m
+istiod-7d9c7f6dfc-q5qkq                 1/1     Running   0          29m
+▶️ Проверка Istio инъекции в default namespace...
+"enabled"
